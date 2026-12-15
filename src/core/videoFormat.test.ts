@@ -52,7 +52,7 @@ describe("readDemoVideo", () => {
         },
       });
     }
-    expect(readDemoVideo(mp4({ seconds: 30, fps: 30, width: 1920, height: 1080 })).ok).toBe(true);
+    expect(readDemoVideo(mp4({ seconds: 120, fps: 30, width: 1920, height: 1080 })).ok).toBe(true);
     expect(readDemoVideo(mp4({ width: 1080, height: 1920 })).ok).toBe(true);
   });
 
@@ -93,7 +93,7 @@ describe("readDemoVideo", () => {
   });
 
   it("refuses a recording past the limits, saying which and by how much", () => {
-    expect(reason(mp4({ seconds: 31 }))).toMatch(/runs 31.0 seconds: a demo runs at most 30/);
+    expect(reason(mp4({ seconds: 121 }))).toMatch(/runs 121.0 seconds: a demo runs at most 120/);
     expect(reason(mp4({ fps: 60 }))).toMatch(/more than 30 frames a second/);
     expect(reason(mp4({ width: 2560, height: 1440 }))).toMatch(
       /is 2560 × 1440: a demo is at most 1920 × 1080/,

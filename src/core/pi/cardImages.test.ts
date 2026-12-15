@@ -608,7 +608,7 @@ describe("verifyCardImages: demo recordings", () => {
     await writeFile(join(outside, "elsewhere.mp4"), mp4());
     await symlink(join(outside, "elsewhere.mp4"), join(at.worktree, "linked.mp4"));
     await writeFile(join(at.worktree, "big.mp4"), Buffer.alloc(MAX_DEMO_BYTES + 1));
-    await writeFile(join(at.worktree, "long.mp4"), mp4({ seconds: 45 }));
+    await writeFile(join(at.worktree, "long.mp4"), mp4({ seconds: 150 }));
     await writeFile(join(at.worktree, "fake.mp4"), "not a recording");
 
     for (const [recording, refusal] of [
@@ -616,8 +616,8 @@ describe("verifyCardImages: demo recordings", () => {
       ["linked.mp4", /stay inside the task's working copy/],
       ["../../elsewhere.mp4", /file not found|stay inside/],
       ["missing.mp4", /file not found: missing.mp4/],
-      ["big.mp4", /no larger than 16MB/],
-      ["long.mp4", /runs 45.0 seconds/],
+      ["big.mp4", /no larger than 64MB/],
+      ["long.mp4", /runs 150.0 seconds/],
       ["fake.mp4", /does not start with an ftyp box/],
     ] as const) {
       await expect(verifyCardImages(demo(recording), at), recording).rejects.toThrow(refusal);

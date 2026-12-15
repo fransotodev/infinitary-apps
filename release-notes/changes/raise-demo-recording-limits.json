@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "raise-demo-recording-limits",
+      "reason": "Raises the limits on demo recordings attached to cards from 30 seconds and 16 MB to 120 seconds and 64 MB; no view changes and the limits show only in the refusal wording for a recording past them."
+    }
+  ]
+}

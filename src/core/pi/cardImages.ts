@@ -106,7 +106,7 @@ import { fontFaceUrls } from "./fontFaces";
 
 export const MAX_PICTURE_BYTES = 8 * 1024 * 1024;
 /** The largest demo recording a card may play; a GIF's own cap is `MAX_GIF_DEMO_BYTES`. */
-export const MAX_DEMO_BYTES = 16 * 1024 * 1024;
+export const MAX_DEMO_BYTES = 64 * 1024 * 1024;
 /** The only cap on a card's pictures and recordings: their total size. There is no count cap. */
 export const MAX_CARD_PICTURE_BYTES = 64 * 1024 * 1024;
 

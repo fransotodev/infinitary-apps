@@ -125,8 +125,8 @@ const PICTURE_DATA_MAX_CHARS = 11_200_000;
 
 /** One piece of a demo recording, base64: room for `CARD_MEDIA_PIECE_BYTES`. */
 const RECORDING_PIECE_MAX_CHARS = Math.ceil(CARD_MEDIA_PIECE_BYTES / 3) * 4;
-/** A demo recording's whole size: the card tool's 16 MiB cap. */
-const RECORDING_MAX_BYTES = 16 * 1024 * 1024;
+/** A demo recording's whole size: the card tool's 64 MiB cap. */
+const RECORDING_MAX_BYTES = 64 * 1024 * 1024;
 
 /** Where a computer that runs work keeps its tasks' working copies (`WorkingCopies`). */
 export function worktreesDirOf(dataDir: string): string {

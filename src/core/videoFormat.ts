@@ -11,7 +11,7 @@
  * right and whose pictures are not is refused all the same.
  */
 
-export const MAX_DEMO_SECONDS = 30;
+export const MAX_DEMO_SECONDS = 120;
 export const MAX_DEMO_FRAME_RATE = 30;
 export const MAX_DEMO_LONG_SIDE = 1920;
 export const MAX_DEMO_SHORT_SIDE = 1080;

@@ -710,7 +710,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/core/pi/cardImages.ts": {
     MAX_PICTURE_BYTES: physical("refused in words naming 8MB; show a smaller picture"),
-    MAX_DEMO_BYTES: physical("refused in words naming 16MB; shorten it or lower its quality"),
+    MAX_DEMO_BYTES: physical("refused in words naming 64MB; shorten it or lower its quality"),
     MAX_SOUND_CLIP_BYTES: physical("refused in words naming 16MB; shorten it or lower its bitrate"),
     MAX_CARD_PICTURE_BYTES: physical("refused in words naming 64MB; show fewer or smaller ones"),
     MAX_TYPEFACE_BYTES: physical("refused in words naming 8MB; name a smaller subset of the font"),
@@ -1385,7 +1385,7 @@ export const BASELINE: Record<string, Record<string, string>> = {
     MIN_INTERVAL_MINUTES: "refused in words naming 15 minutes; choose a longer interval",
   },
   "src/core/videoFormat.ts": {
-    MAX_DEMO_SECONDS: "refused in words naming 30 seconds; trim it to the action",
+    MAX_DEMO_SECONDS: "refused in words naming 120 seconds; trim it to the action",
     MAX_DEMO_FRAME_RATE: "refused in words naming 30; re-encode at 30 or fewer",
   },
   // INF-7063's plan: the card overlay's page has this long to send its unsent words before its panel, already out of sight, is destroyed.
