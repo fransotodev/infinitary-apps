@@ -44,7 +44,7 @@ function mediaHeaders(contentType: string, length: number): Record<string, strin
     "accept-ranges": "bytes",
     "x-content-type-options": "nosniff",
     // Read from its file each time, never kept in the browser's cache: a
-    // recording is up to 16 MB, and the task's folder already keeps it.
+    // recording is up to 64 MB, and the task's folder already keeps it.
     "cache-control": "no-store",
   };
 }
