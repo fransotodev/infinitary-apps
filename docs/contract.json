@@ -151616,7 +151616,7 @@
               "size": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
-                "maximum": 16777216
+                "maximum": 67108864
               },
               "data": {
                 "type": "string",
