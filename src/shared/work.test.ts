@@ -21,12 +21,13 @@ describe("what a computer that runs work tells its home", () => {
   it("accepts a demo recording of 64 MiB and refuses one byte more", () => {
     const request = workRequests["inf:work:media"].request;
     const piece = {
-      id: "demo-" + "a".repeat(32),
+      id: `demo-${"a".repeat(32)}`,
       extension: "mp4",
       offset: 0,
       data: "AAAA",
     };
-    const read = (size: number) => request.safeParse([{ task: "t1", callId: "c1", ...piece, size }]);
+    const read = (size: number) =>
+      request.safeParse([{ task: "t1", callId: "c1", ...piece, size }]);
     expect(read(64 * 1024 * 1024).success).toBe(true);
     expect(read(64 * 1024 * 1024 + 1).success).toBe(false);
   });
