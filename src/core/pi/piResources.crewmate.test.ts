@@ -11,6 +11,8 @@ import {
 } from "../prompts/cardContract";
 import { PUBLIC_WRITING } from "../prompts/publicWriting";
 import { CLAUDE_SEAT_TOOL_PREFIX, CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
+import { MAX_DEMO_SECONDS } from "../videoFormat";
+import { MAX_DEMO_BYTES } from "./cardImages";
 import { CREWMATE_TOOLS } from "./crewmateTaskTools";
 import { createCrewTools } from "./crewTools";
 import { CHECK_CHANGE_TOOL_DESCRIPTION } from "./forgeTools";
@@ -22,6 +24,7 @@ import {
   type CrewmateProcedureFacts,
   crewApprovalNote,
   crewmateBackendNote,
+  crewmateEvidenceNote,
   RIGOR_SAFETY,
 } from "./piResources";
 
@@ -836,5 +839,13 @@ describe("an Antigravity crewmate's opening", () => {
         /^You are a crewmate: a background worker aboard Infinitary/,
       );
     }
+  });
+});
+
+describe("the crewmate evidence paragraph's demo limits", () => {
+  it("states the limits the host enforces on a card demo", () => {
+    expect(crewmateEvidenceNote("/app/crewmates/abc12345/evidence")).toContain(
+      `max ${MAX_DEMO_SECONDS} s, ${MAX_DEMO_BYTES / 1024 / 1024} MB`,
+    );
   });
 });
