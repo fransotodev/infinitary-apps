@@ -81,7 +81,7 @@ class PhoneCardAssetsTest {
     }
 
     // Formal verification, the reading-back rule (INF-11052): a recording read in pieces gives back exactly the
-    // computer's bytes, asked from where the last piece ended, and a size that changes between pieces, a size past 16 MB
+    // computer's bytes, asked from where the last piece ended, and a size that changes between pieces, a size past 64 MB
     // or none, an empty piece, or bytes past the size are refused. Every size up to MAX_SIZE bytes, every way the
     // computer may cut it into pieces, and each fault at each piece.
     @Test fun aRecordingReadInPiecesIsTheComputersBytesOrRefused() {
@@ -118,7 +118,7 @@ class PhoneCardAssetsTest {
                     refusedWhen("an empty piece") { piece(size, ByteArray(0)) }
                     refusedWhen("no size") { PhoneJson.obj("data" to JsonPrimitive(Base64.getEncoder().encodeToString(it))) }
                     refusedWhen("a size of nothing") { piece(0, it) }
-                    refusedWhen("a size past 16 MB") { piece(PhoneCardAssets.MEDIA_BYTES + 1, it) }
+                    refusedWhen("a size past 64 MB") { piece(PhoneCardAssets.MEDIA_BYTES + 1, it) }
                     refusedWhen("a size in part of a byte") { piece(size + 0.5, it) }
                     if (at > 0) refusedWhen("a size that changed") { piece(size + 1, it) }
                     if (at == lengths.lastIndex) refusedWhen("a byte past the size") { piece(size, it + 0x2A) }
@@ -128,7 +128,7 @@ class PhoneCardAssetsTest {
         assertEquals("Every way to cut each size", (1..MAX_SIZE).sumOf { 1 shl (it - 1) }, cuts)
     }
 
-    @Test fun aRecordingAsLongAs16MbIsReadAndOneByteMoreIsRefused() {
+    @Test fun aRecordingAsLongAs64MbIsReadAndOneByteMoreIsRefused() {
         val limit = PhoneCardAssets.MEDIA_BYTES
         val pieceBytes = PhoneCardAssets.PIECE_BYTES
         val recording = ByteArray(limit) { (it % 251).toByte() }

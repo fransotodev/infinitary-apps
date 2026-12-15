@@ -210,7 +210,7 @@ A press in a body that sends its frame to a web address goes nowhere and the bod
 A frame sent to an address of another kind, such as a `data:` address, still leaves the body: the page's policy refuses it, Chromium's error page takes the body's place, and the watchdog (`PhoneCardWatchdog`) then stops the body, which no longer answers, and offers Retry.
 Safe Browsing is off for a body's page, since it loads nothing from the web, and its warning page would otherwise take the body's place.
 A read waits until the computer is in reach and asks again after a reconnect, so a card drawn before its pictures could be read still shows them.
-A recording or clip arrives in 1 MB pieces up to 16 MB, any other file up to 8 MB, and a body keeps up to 32 MB of what it read, in memory only.
+A recording or clip arrives in 1 MB pieces up to 64 MB, any other file up to 8 MB, and a body keeps up to 32 MB of what it read, in memory only.
 A body's `inf.data(src)` reaches native code only for a data file the body names; native code checks the minted name again and reads the computer's copy as text, up to 8 MB, each time it is asked (`inf:cards:data`, `docs/card-authoring.md`, "Data by reference").
 A card's own script reads live what its crewmate declared, as on the iPhone (`docs/ui-plugins.md`, "A card's reads"): native code grants the card's `reads` and `sql` to its body only while the card is neither past nor ended, and never to a cover (the kit's `PhoneCardReads`).
 The page's `ask` goes to the computer only on a read's channel (`PhonePanelRequest.cardReads`) through `PhoneSession.panelAsk`, and while the body grants any read it hears the session's pushes and reloads (`PhoneSession.hearReads`), so it redraws as the record changes.

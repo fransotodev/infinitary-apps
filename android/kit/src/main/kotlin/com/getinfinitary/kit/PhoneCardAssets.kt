@@ -97,7 +97,7 @@ class PhoneCardAssets(
 
     companion object {
         const val PIECE_BYTES = 1_048_576
-        const val MEDIA_BYTES = 16 * 1024 * 1024
+        const val MEDIA_BYTES = 64 * 1024 * 1024
         const val FILE_BYTES = 8 * 1024 * 1024
         const val CACHE_BYTES = 32 * 1024 * 1024
         const val DRAWING_PREFIX = "data:image/svg+xml;charset=utf-8,"

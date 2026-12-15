@@ -957,7 +957,7 @@ struct CardWatchdog {
                 while bytes.count < size {
                     try Task.checkCancellation()
                     let part = try await session.read(.media, [.string(name), .number(Double(bytes.count)), .number(1_048_576)])
-                    guard let total = part["size"].numeric, total > 0, total <= 16 * 1024 * 1024,
+                    guard let total = part["size"].numeric, total > 0, total <= 64 * 1024 * 1024,
                           let data = Data(base64Encoded: part["data"].text ?? ""), !data.isEmpty else { throw PhoneError.invalidReply }
                     if bytes.count > 0 && size != Int(total) { throw PhoneError.invalidReply }
                     size = Int(total); bytes.append(data); contentType = part["contentType"].text ?? ""
